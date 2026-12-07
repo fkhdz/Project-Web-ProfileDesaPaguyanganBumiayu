@@ -33,7 +33,7 @@ Jika memperbarui instalasi yang sudah ada, jalankan kembali `php scripts/setup.p
 
 ## Alur aplikasi
 
-- **Profil dan wisata.** Profil dan katalog diambil dari tabel `village_profile` dan `destinations`. Katalog dapat difilter berdasarkan kategori dan nama. Detail destinasi menyediakan lokasi umum, tips, rujukan, peta, dan salin tautan. Foto pada portal adalah ilustrasi yang dibuat dengan ImageGen. Jadwal kunjungan perlu dikonfirmasi melalui pengelola.
+- **Profil dan wisata.** Profil dan katalog diambil dari tabel `village_profile` dan `destinations`. Katalog dapat difilter berdasarkan kategori dan nama. Detail destinasi menyediakan lokasi umum, tips, rujukan, peta, dan salin tautan. Foto destinasi disimpan per destinasi di `public/assets/images/<slug>/` dan tampil sebagai galeri dengan transisi otomatis, tombol, titik navigasi, dan geser manual. Jadwal kunjungan perlu dikonfirmasi melalui pengelola.
 - **Kependudukan.** Halaman publik menampilkan data agregat Desa Paguyangan dari [BPS Kabupaten Brebes](https://brebeskab.bps.go.id/id/publication/2026/09/28/2c56a4bf439bbd088d3c449e/kecamatan-paguyangan-dalam-angka-2026.html), tahun data 2025. Petugas mengelola catatan penduduk melalui area yang dilindungi login. NIK unik, termasuk di arsip. Satu nomor KK dapat dipakai oleh beberapa anggota keluarga.
 - **Laporan infrastruktur.** Warga memperoleh nomor laporan setelah pengiriman. Mereka dapat memfilter status dan kategori pada papan publik. Petugas melihat lokasi spesifik, data kontak, dan lampiran, lalu memperbarui status dari Menunggu Verifikasi ke Sedang Diproses dan Selesai. Petugas dapat menulis judul dan catatan publik tanpa mencantumkan identitas. Foto JPEG, PNG, atau WebP berukuran maksimal 2 MB disimpan di database dan hanya disajikan kepada petugas.
 - **Penyimpanan.** Perubahan bertahan di MySQL. Seed simulasi mencakup 10 penduduk fiktif, empat KK, tiga laporan fiktif, dan satu akun demo. Menjalankan skrip setup kembali tidak mengganti data yang sudah diubah. Untuk memulai simulasi baru, buat database demo baru dan jalankan setup dengan konfigurasi yang menunjuk ke database itu.
@@ -50,12 +50,14 @@ Untuk pemasangan di luar simulasi lokal, gunakan database terpisah dengan mode d
 
 Repositori proyek: [fkhdz/Project-Web-ProfileDesaPaguyanganBumiayu](https://github.com/fkhdz/Project-Web-ProfileDesaPaguyanganBumiayu).
 
-## Ilustrasi
+## Foto destinasi
 
-Dibuat dengan ImageGen bawaan untuk portal wisata mahasiswa, dengan komposisi lanskap editorial, warna alam, dan format pemotongan 16:10. Adegan tiap aset:
+Setiap destinasi memiliki foldernya sendiri di `public/assets/images/`. Semua foto di dalam folder otomatis dimuat sebagai galeri, diurutkan menurut nama berkas, dan foto pertama menjadi sampul kartu serta foto utama.
 
-- `public/assets/images/kaligua.jpg` — Wide rows of tea bushes follow contours across a sloping Javanese highland, Mount Slamet silhouette, early light and soft mist. Hero photo composition.
-- `public/assets/images/ranjeng.jpg` — Quiet small highland lake enclosed by dense green tropical forest at the foot of Mount Slamet, viewed from shore.
-- `public/assets/images/penjalin.jpg` — A broad freshwater reservoir in the hills of central Java, with earthen shore and an understated historic water-control structure in the distance.
-- `public/assets/images/pabrik.jpg` — A historic Central Javanese tea factory, low whitewashed buildings with terracotta roofs beside a hillside tea plantation, seen from outdoors.
-- `public/assets/images/teh.jpg` — A glass cup of amber black tea beside a small spoon and tea leaves on a simple wooden table, at a modest Javanese farm stall, with green hills out of focus.
+- `public/assets/images/kebun-teh-kaligua/` — 11 foto Kebun Teh Kaligua (juga dipakai pada hero beranda).
+- `public/assets/images/waduk-penjalin/` — 7 foto Waduk Penjalin.
+- `public/assets/images/telaga-ranjeng/` — 3 foto Telaga Ranjeng.
+- `public/assets/images/pabrik-teh-kaligua/` — 1 ilustrasi pabrik teh.
+- `public/assets/images/teh-hitam-kaligua/` — 1 ilustrasi teh hitam.
+
+Menambah foto cukup dengan menaruh berkas `.jpg`, `.png`, atau `.webp` ke folder destinasi; tidak perlu mengubah kode atau basis data.

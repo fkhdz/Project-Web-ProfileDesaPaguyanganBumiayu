@@ -19,8 +19,9 @@
             <a class="inline-link" href="<?= e($destination['source_url']) ?>">Rujukan destinasi</a>
         </div>
         <figure class="detail-photo">
-            <?php destinationImage($destination); ?>
-            <figcaption>Ilustrasi destinasi</figcaption>
+            <?php destinationGallery($destination); ?>
+            <?php $photoCount = count(destinationGalleryFiles($destination)); ?>
+            <figcaption><?= $photoCount > 1 ? 'Geser atau pakai tombol untuk melihat ' . $photoCount . ' foto' : 'Foto destinasi' ?></figcaption>
         </figure>
     </div>
 </section>

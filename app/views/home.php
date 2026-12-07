@@ -10,9 +10,19 @@
                 <a class="button button-outline" href="<?= url('lapor') ?>">Laporkan Infrastruktur</a>
             </div>
         </div>
-        <figure class="hero-figure">
-            <img src="assets/images/kaligua.jpg" alt="Barisan tanaman teh di perbukitan Kaligua" fetchpriority="high">
-            <figcaption><a href="<?= e(url('destinasi', ['slug' => 'kebun-teh-kaligua'])) ?>">Ilustrasi perbukitan Kaligua</a></figcaption>
+        <figure class="hero-figure" data-gallery data-gallery-interval="7000" aria-roledescription="korsel" aria-label="Foto Kaligua">
+            <?php
+            $heroFiles = destinationGalleryFiles(['slug' => 'kebun-teh-kaligua']);
+            if (!$heroFiles) {
+                $heroFiles = ['kebun-teh-kaligua/01.jpg'];
+            }
+            foreach ($heroFiles as $heroIndex => $heroFile): ?>
+                <img class="hero-slide<?= $heroIndex === 0 ? ' is-active' : '' ?>" src="assets/images/<?= e($heroFile) ?>"
+                     alt="<?= $heroIndex === 0 ? 'Hamparan kebun teh di perbukitan Kaligua' : 'Kebun teh Kaligua — foto ' . ($heroIndex + 1) ?>"
+                     <?= $heroIndex === 0 ? 'fetchpriority="high"' : 'loading="lazy"' ?>
+                     decoding="async" <?= $heroIndex === 0 ? '' : 'aria-hidden="true"' ?>>
+            <?php endforeach; ?>
+            <figcaption><a href="<?= e(url('destinasi', ['slug' => 'kebun-teh-kaligua'])) ?>">Kebun teh Kaligua</a></figcaption>
         </figure>
     </div>
 </section>

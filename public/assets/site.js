@@ -205,3 +205,114 @@ if (pageContent && typeof window.IntersectionObserver === 'function' &&
     updateCardMotion();
     motionPreference.addEventListener('change', updateCardMotion);
 }
+
+document.querySelectorAll('[data-gallery]').forEach((gallery) => {
+    const slides = Array.from(gallery.querySelectorAll('.gallery-slide, .hero-slide'));
+    if (slides.length < 2) return;
+
+    const dots = Array.from(gallery.querySelectorAll('[data-gallery-dot]'));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const interval = Number(gallery.dataset.galleryInterval || 6000);
+    let index = 0;
+    let timer;
+    let visible = true;
+
+    const render = () => {
+        slides.forEach((slide, position) => {
+            const active = position === index;
+            slide.classList.toggle('is-active', active);
+            if (active) slide.removeAttribute('aria-hidden');
+            else slide.setAttribute('aria-hidden', 'true');
+        });
+        dots.forEach((dot, position) => {
+            const active = position === index;
+            dot.classList.toggle('is-active', active);
+            if (active) dot.setAttribute('aria-current', 'true');
+            else dot.removeAttribute('aria-current');
+        });
+    };
+
+    const go = (target) => {
+        index = (target + slides.length) % slides.length;
+        render();
+    };
+
+    const stop = () => {
+        if (timer) {
+            window.clearInterval(timer);
+            timer = undefined;
+        }
+    };
+
+    const start = () => {
+        stop();
+        if (reduceMotion.matches || !visible || document.hidden) return;
+        timer = window.setInterval(() => go(index + 1), interval);
+    };
+
+    gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => {
+        go(index - 1);
+        start();
+    });
+    gallery.querySelector('[data-gallery-next]')?.addEventListener('click', () => {
+        go(index + 1);
+        start();
+    });
+    dots.forEach((dot) => dot.addEventListener('click', () => {
+        go(Number(dot.dataset.galleryDot));
+        start();
+    }));
+
+    gallery.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            go(index - 1);
+            start();
+        } else if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            go(index + 1);
+            start();
+        }
+    });
+
+    let startX = null;
+    let startY = null;
+    gallery.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        startX = event.clientX;
+        startY = event.clientY;
+    });
+    gallery.addEventListener('pointerup', (event) => {
+        if (startX === null) return;
+        const deltaX = event.clientX - startX;
+        const deltaY = event.clientY - startY;
+        startX = null;
+        startY = null;
+        if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+            go(deltaX < 0 ? index + 1 : index - 1);
+            start();
+        }
+    });
+    gallery.addEventListener('pointercancel', () => {
+        startX = null;
+        startY = null;
+    });
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop();
+        else start();
+    });
+    reduceMotion.addEventListener('change', start);
+
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+            visible = entries[0].isIntersecting;
+            start();
+        }, { threshold: 0.25 }).observe(gallery);
+    } else {
+        start();
+    }
+
+    render();
+    start();
+});
