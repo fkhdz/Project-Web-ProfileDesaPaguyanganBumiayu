@@ -17,7 +17,10 @@ require_once __DIR__ . '/partials/components.php';
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Profil Desa Paguyangan, wisata sekitar Bumiayu, data kependudukan, dan laporan infrastruktur.">
     <title><?= e($title ?? 'Beranda') ?> · Desa Paguyangan</title>
+    <link rel="stylesheet" href="assets/vendor/lenis-1.3.30.css">
     <link rel="stylesheet" href="assets/site.css?v=<?= filemtime(__DIR__ . '/../../public/assets/site.css') ?>">
+    <script src="assets/vendor/lenis-1.3.30.min.js" defer></script>
+    <script src="assets/vendor/motion-15.0.1.js" defer></script>
     <script src="assets/site.js?v=<?= filemtime(__DIR__ . '/../../public/assets/site.js') ?>" defer></script>
 </head>
 <body>

@@ -157,3 +157,51 @@ document.querySelectorAll('[data-confirm]').forEach((form) => {
         if (!window.confirm(form.dataset.confirm)) event.preventDefault();
     });
 });
+
+// Keep fragment navigation, focus and browser history native.
+if (typeof window.Lenis === 'function') {
+    new window.Lenis({
+        autoRaf: true,
+        anchors: false,
+        syncTouch: false,
+        allowNestedScroll: true,
+        stopInertiaOnNavigate: true,
+    });
+}
+
+if (pageContent && typeof window.IntersectionObserver === 'function' &&
+    typeof window.Motion?.inView === 'function' && typeof window.Motion?.animateMini === 'function') {
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const cards = pageContent.querySelectorAll('.destination-card, .services-grid > a, .stats-grid > div, .public-reports .report-row');
+    const activeReveals = new Set();
+    let stopObserving;
+
+    const updateCardMotion = () => {
+        if (motionPreference.matches) {
+            stopObserving?.();
+            stopObserving = undefined;
+            activeReveals.forEach((animation) => animation.complete());
+            return;
+        }
+
+        const remainingCards = Array.from(cards).filter((card) => !card.hasAttribute('data-motion-revealed'));
+        if (!remainingCards.length || stopObserving) return;
+        stopObserving = window.Motion.inView(remainingCards, (card) => {
+            card.setAttribute('data-motion-revealed', '');
+            if (card.matches(':target, :focus-within')) return;
+
+            const animation = window.Motion.animateMini(card, {
+                opacity: [0.85, 1],
+                transform: ['translateY(10px)', 'none'],
+            }, {
+                duration: 0.38,
+                ease: [0.2, 0.75, 0.25, 1],
+            });
+            activeReveals.add(animation);
+            animation.then(() => activeReveals.delete(animation));
+        });
+    };
+
+    updateCardMotion();
+    motionPreference.addEventListener('change', updateCardMotion);
+}

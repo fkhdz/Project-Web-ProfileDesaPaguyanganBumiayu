@@ -310,6 +310,21 @@ form.auth-card { max-width: 27.5rem; margin-inline: auto; box-shadow: var(--shad
     .destination-card .card-body > p:not(.card-meta):not(.card-hours) { max-width: 80%; }
 }
 
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .services-grid a {
+        transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, translate 220ms ease-out;
+    }
+
+    .destination-card {
+        transition: border-color 160ms ease, box-shadow 160ms ease, translate 220ms ease-out;
+    }
+
+    .services-grid a:hover, .destination-card:hover { translate: 0 -3px; }
+
+    .destination-photo img { transition: scale 300ms cubic-bezier(.2, .7, .3, 1); }
+    .destination-card:hover .destination-photo img { scale: 1.035; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
 }
