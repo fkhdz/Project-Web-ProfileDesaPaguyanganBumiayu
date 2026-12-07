@@ -16,23 +16,32 @@
         </figure>
     </div>
 </section>
-<section class="services-band" aria-label="Akses cepat">
-    <div class="wrap services-grid">
-        <a href="#profil"><strong>Profil desa</strong><span>Wilayah dan layanan balai desa</span></a>
-        <a href="<?= url('kependudukan') ?>"><strong>Kependudukan</strong><span>Statistik dan panduan administrasi</span></a>
-        <a href="<?= url('laporan') ?>"><strong>Pantau laporan</strong><span>Progres penanganan infrastruktur</span></a>
-    </div>
-</section>
-<section class="wrap section profile-grid" id="profil">
-    <div><p class="eyebrow">PROFIL DESA</p><h2>Sekilas Paguyangan</h2>
-        <p class="section-description"><?= e($profile['geography'] ?? 'Data profil tersedia setelah penyiapan basis data.') ?></p>
-        <a class="inline-link" href="<?= url('kependudukan') ?>">Lihat ringkasan kependudukan</a>
-    </div>
-    <dl class="profile-facts">
+<div class="wrap services-layout">
+    <nav class="services-grid" aria-label="Akses cepat">
+        <a href="#profil">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7M5 9v11h14V9m-9 11v-6h4v6"/></svg></span>
+            <strong>Profil desa</strong><span>Wilayah dan layanan balai desa</span>
+        </a>
+        <a href="<?= url('kependudukan') ?>">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m2-15a3 3 0 0 1 0 6m4 9v-2a4 4 0 0 0-3-4"/></svg></span>
+            <strong>Kependudukan</strong><span>Statistik dan panduan administrasi</span>
+        </a>
+        <a href="<?= url('laporan') ?>">
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h4"/></svg></span>
+            <strong>Pantau laporan</strong><span>Progres penanganan infrastruktur</span>
+        </a>
+    </nav>
+    <dl class="profile-facts village-service-facts" aria-label="Informasi layanan balai desa">
         <div><dt>Fokus pelayanan</dt><dd><?= e($profile['service_focus'] ?? '') ?></dd></div>
         <div><dt>Jam balai desa</dt><dd><?= e($profile['office_hours'] ?? 'Belum tersedia') ?></dd></div>
         <div><dt>Kontak balai desa</dt><dd><?= e($profile['office_contact'] ?? 'Belum tersedia') ?><br><a href="https://paguyangan.brebeskab.go.id/kontak-kami/">Kanal informasi kecamatan</a></dd></div>
     </dl>
+</div>
+<section class="wrap section profile-overview" id="profil">
+    <p class="eyebrow">PROFIL DESA</p>
+    <h2>Sekilas Paguyangan</h2>
+    <p class="section-description"><?= e($profile['geography'] ?? 'Data profil tersedia setelah penyiapan basis data.') ?></p>
+    <a class="inline-link" href="<?= url('kependudukan') ?>">Lihat ringkasan kependudukan</a>
 </section>
 <?php if ($destinations): ?>
 <section class="tour-band">

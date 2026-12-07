@@ -1,6 +1,6 @@
 <?php heading('Akses petugas', $title, 'Masuk untuk mengelola data penduduk dan menindaklanjuti laporan warga.'); ?>
 <div class="wrap page-content">
-    <form class="panel narrow form-grid" method="post" action="<?= url('masuk') ?>">
+    <form class="panel auth-card form-grid" method="post" action="<?= url('masuk') ?>">
         <?= csrfField() ?>
         <?php formErrors($errors); ?>
         <?php field('username', 'Nama pengguna', compact('username'), $errors, ['wide' => true, 'maxlength' => 64, 'autocomplete' => 'username']); ?>

@@ -17,8 +17,8 @@ require_once __DIR__ . '/partials/components.php';
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Profil Desa Paguyangan, wisata sekitar Bumiayu, data kependudukan, dan laporan infrastruktur.">
     <title><?= e($title ?? 'Beranda') ?> · Desa Paguyangan</title>
-    <link rel="stylesheet" href="assets/site.css">
-    <script src="assets/site.js" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=<?= filemtime(__DIR__ . '/../../public/assets/site.css') ?>">
+    <script src="assets/site.js?v=<?= filemtime(__DIR__ . '/../../public/assets/site.js') ?>" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#konten">Lewati ke konten</a>
@@ -31,7 +31,11 @@ require_once __DIR__ . '/partials/components.php';
         <button class="nav-toggle" type="button" aria-controls="navigasi" aria-expanded="false" hidden>Menu</button>
         <nav id="navigasi" class="primary-nav" aria-label="Navigasi utama">
             <?php foreach ($nav as [$label, $link, $pages]): ?>
-                <a href="<?= e($link) ?>" <?= in_array($currentPage, $pages, true) ? 'aria-current="' . ($currentPage === 'home' ? 'location' : 'page') . '"' : '' ?>><?= e($label) ?></a>
+                <?php $active = in_array($currentPage, $pages, true); ?>
+                <a href="<?= e($link) ?>" data-section-link <?= $active ? 'aria-current="' . ($currentPage === 'home' ? 'location' : 'page') . '"' : '' ?>>
+                    <?php if ($active): ?><span class="nav-indicator" aria-hidden="true"></span><?php endif; ?>
+                    <?= e($label) ?>
+                </a>
             <?php endforeach; ?>
             <a class="nav-officer" href="<?= e(url($loggedIn ? 'petugas-penduduk' : 'masuk')) ?>" <?= $adminArea || $currentPage === 'masuk' ? 'aria-current="page"' : '' ?>><?= $loggedIn ? 'Area Petugas' : 'Masuk Petugas' ?></a>
         </nav>

@@ -12,13 +12,92 @@ if (navButton && navigation) {
     setMenu(false);
     navButton.addEventListener('click', () => setMenu(navButton.getAttribute('aria-expanded') !== 'true'));
     navigation.addEventListener('click', (event) => {
-        if (event.target.closest('a')) setMenu(false);
+        const link = event.target.closest('a');
+        if (!link) return;
+
+        const target = new URL(link.href);
+        if (target.pathname === location.pathname && target.search === location.search) setMenu(false);
+    });
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) setMenu(false);
     });
     document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && navButton.getAttribute('aria-expanded') === 'true') {
             setMenu(false);
             navButton.focus();
         }
+    });
+}
+
+const pageContent = document.getElementById('konten');
+if (navigation && pageContent && typeof pageContent.animate === 'function') {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const transitionKey = 'paguyangan-section-transition';
+    const duration = 250;
+    let moving = false;
+    let animations = [];
+
+    try {
+        const pending = JSON.parse(sessionStorage.getItem(transitionKey));
+        sessionStorage.removeItem(transitionKey);
+        if (pending?.url === location.href && Date.now() - pending.time < 4000 && !reducedMotion.matches) {
+            pageContent.animate([{ opacity: 0.45, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], {
+                duration: 230,
+                easing: 'ease-out',
+            });
+        }
+    } catch {
+        // Navigation also works when session storage is unavailable.
+    }
+
+    navigation.addEventListener('click', (event) => {
+        const link = event.target.closest('a[data-section-link]');
+        if (!link || reducedMotion.matches || event.defaultPrevented || event.button !== 0 ||
+            event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+        const target = new URL(link.href);
+        if (target.origin !== location.origin ||
+            (target.pathname === location.pathname && target.search === location.search)) return;
+
+        event.preventDefault();
+        if (moving) return;
+        moving = true;
+        navigation.classList.add('is-transitioning');
+
+        const indicator = navigation.querySelector('.nav-indicator');
+        if (indicator) {
+            const start = indicator.getBoundingClientRect();
+            const end = link.getBoundingClientRect();
+            if (start.width && start.height && end.width && end.height) {
+                animations.push(indicator.animate([
+                    { transform: 'none', width: `${start.width}px`, height: `${start.height}px` },
+                    { transform: `translate(${end.left - start.left}px, ${end.top - start.top}px)`, width: `${end.width}px`, height: `${end.height}px` },
+                ], { duration, easing: 'cubic-bezier(.2, .75, .25, 1)', fill: 'forwards' }));
+            }
+        }
+
+        animations.push(pageContent.animate([{ opacity: 1 }, { opacity: 0.55 }], {
+            duration,
+            easing: 'ease-in-out',
+            fill: 'forwards',
+        }));
+
+        window.setTimeout(() => {
+            try {
+                sessionStorage.setItem(transitionKey, JSON.stringify({ url: target.href, time: Date.now() }));
+            } catch {
+                // The outgoing animation does not require session storage.
+            }
+            location.assign(target.href);
+        }, duration + 20);
+    });
+
+    window.addEventListener('pageshow', (event) => {
+        if (!event.persisted) return;
+        animations.forEach((animation) => animation.cancel());
+        animations = [];
+        moving = false;
+        navigation.classList.remove('is-transitioning');
     });
 }
 
