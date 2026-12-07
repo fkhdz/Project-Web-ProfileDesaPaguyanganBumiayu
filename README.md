@@ -29,7 +29,7 @@ Desa Paguyangan secara administratif berada di Kecamatan Paguyangan, Kabupaten B
 
 Aplikasi membutuhkan PHP 8.1+ dengan PDO MySQL, mbstring, dan fileinfo serta MySQL atau MariaDB. Jika sesi atau unggahan di XAMPP gagal karena izin folder sementara, pakai direktori sementara yang bisa ditulis oleh akun yang menjalankan PHP. Untuk lingkungan tanpa file konfigurasi lokal, gunakan variabel `DESA_DB_DSN`, `DESA_DB_USER`, `DESA_DB_PASSWORD`, dan `DESA_DEMO`.
 
-Jika memperbarui instalasi yang sudah ada, jalankan kembali `php scripts/setup.php` untuk mengimpor angka BPS. Setup dapat diulang dengan aman.
+Jika memperbarui instalasi yang sudah ada, jalankan kembali `php scripts/setup.php` untuk mengimpor statistik dan perbandingan penduduk per desa dari BPS. Saat memperbarui data resmi, gunakan `official_population` untuk Desa Paguyangan dan `official_village_population` untuk desa pembanding pada tahun data yang sama. Grafik membaca nilai terbaru dari tabel tersebut setiap kali halaman dimuat.
 
 ## Alur aplikasi
 

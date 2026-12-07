@@ -45,11 +45,16 @@ require_once __DIR__ . '/partials/components.php';
     </div>
 </header>
 <?php if ($adminArea && $loggedIn): ?>
-    <nav class="officer-nav" aria-label="Navigasi petugas"><div class="wrap officer-inner">
-        <a href="<?= url('petugas-penduduk') ?>" <?= str_contains($currentPage, 'penduduk') ? 'aria-current="page"' : '' ?>>Kelola Penduduk</a>
-        <a href="<?= url('petugas-laporan') ?>" <?= str_contains($currentPage, 'laporan') ? 'aria-current="page"' : '' ?>>Kelola Laporan</a>
-        <form method="post" action="<?= url('keluar') ?>"><?= csrfField() ?><button class="text-button" type="submit">Keluar</button></form>
-    </div></nav>
+    <nav class="officer-nav" aria-label="Navigasi petugas">
+        <div class="wrap officer-inner">
+            <a class="button button-outline" href="<?= url('petugas-penduduk') ?>" <?= str_contains($currentPage, 'penduduk') ? 'aria-current="page"' : '' ?>>Kelola Penduduk</a>
+            <a class="button button-outline" href="<?= url('petugas-laporan') ?>" <?= str_contains($currentPage, 'laporan') ? 'aria-current="page"' : '' ?>>Kelola Laporan</a>
+            <form method="post" action="<?= url('keluar') ?>">
+                <?= csrfField() ?>
+                <button class="button button-outline" type="submit">Keluar</button>
+            </form>
+        </div>
+    </nav>
 <?php endif; ?>
 <main id="konten" tabindex="-1">
     <?php if ($flash): ?>

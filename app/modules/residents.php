@@ -6,14 +6,47 @@ const RELATIONSHIPS = ['kepala' => 'Kepala keluarga', 'pasangan' => 'Pasangan', 
 const RESIDENCE_STATUSES = ['tetap' => 'Penduduk tetap', 'sementara' => 'Penduduk sementara'];
 const RESIDENT_FIELDS = ['nik', 'name', 'family_no', 'gender', 'birth_date', 'rt', 'rw', 'relationship', 'residence_status', 'contact'];
 
-function populationPage(): void
+function officialPopulationStats(): array|false
 {
     $stats = query(
         'SELECT data_year, male + female AS residents, male, female, density_per_km2, rt_total, rw_total,
                 publication_title, publication_url
          FROM official_population ORDER BY data_year DESC LIMIT 1'
     )->fetch();
-    render('population', compact('stats') + ['title' => 'Kependudukan']);
+    if ($stats === false) {
+        return false;
+    }
+
+    try {
+        $villages = query(
+            "SELECT village_name, residents
+             FROM official_village_population
+             WHERE data_year = ? AND village_name <> 'Paguyangan'
+             ORDER BY village_name",
+            [$stats['data_year']]
+        )->fetchAll();
+    } catch (PDOException $error) {
+        if ($error->getCode() !== '42S02') {
+            throw $error;
+        }
+        // Existing installations can still show the official summary before setup is rerun.
+        $villages = [];
+    }
+
+    if ($villages) {
+        array_unshift($villages, ['village_name' => 'Paguyangan', 'residents' => $stats['residents']]);
+    }
+
+    $stats['villages'] = $villages;
+    return $stats;
+}
+
+function populationPage(): void
+{
+    render('population', [
+        'stats' => officialPopulationStats(),
+        'title' => 'Kependudukan',
+    ]);
 }
 
 function residentsPage(): void
@@ -47,7 +80,10 @@ function residentsPage(): void
          FROM residents WHERE $where ORDER BY name, id LIMIT 20 OFFSET $offset",
         $params
     )->fetchAll();
-    render('residents', compact('residents', 'total', 'search', 'rt', 'rw', 'archived', 'page', 'lastPage') + ['title' => 'Kelola penduduk']);
+    render('residents', compact('residents', 'total', 'search', 'rt', 'rw', 'archived', 'page', 'lastPage') + [
+        'stats' => officialPopulationStats(),
+        'title' => 'Kelola penduduk',
+    ]);
 }
 
 function residentForm(): void

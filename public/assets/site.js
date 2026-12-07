@@ -1,5 +1,27 @@
 'use strict';
 
+const siteHeader = document.querySelector('.site-header');
+if (siteHeader) {
+    const fadeDistance = 112;
+    let previousProgress = -1;
+
+    const updateHeader = () => {
+        const distance = Math.max(0, window.scrollY);
+        const progress = Math.min(distance / fadeDistance, 1);
+        if (progress === previousProgress) return;
+        previousProgress = progress;
+
+        // Ease both ends of the scroll range so the colors blend in and out gently.
+        const opacity = progress * progress * (3 - 2 * progress);
+        siteHeader.style.setProperty('--header-scroll-opacity', opacity.toFixed(3));
+        siteHeader.classList.toggle('is-scrolled', distance > 4);
+    };
+
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    window.addEventListener('pageshow', updateHeader);
+}
+
 const navButton = document.querySelector('.nav-toggle');
 const navigation = document.getElementById('navigasi');
 if (navButton && navigation) {
@@ -315,4 +337,23 @@ document.querySelectorAll('[data-gallery]').forEach((gallery) => {
 
     render();
     start();
+});
+
+document.querySelectorAll('[data-population-chart]').forEach((chart) => {
+    const donut = chart.querySelector('[data-population-donut]');
+    const slices = Array.from(chart.querySelectorAll('[data-population-count]'));
+    const total = slices.reduce((sum, slice) => sum + Number(slice.dataset.populationCount), 0);
+    if (!donut || total <= 0) return;
+
+    let cumulative = 0;
+    const stops = slices.map((slice) => {
+        const color = window.getComputedStyle(slice).getPropertyValue('--slice-color').trim();
+        const start = cumulative / total * 100;
+        cumulative += Number(slice.dataset.populationCount);
+        const end = cumulative / total * 100;
+        return `${color} ${start}% ${end}%`;
+    });
+
+    donut.style.setProperty('--population-chart-fill', `conic-gradient(${stops.join(', ')})`);
+    donut.hidden = false;
 });
