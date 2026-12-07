@@ -9,18 +9,11 @@ const RESIDENT_FIELDS = ['nik', 'name', 'family_no', 'gender', 'birth_date', 'rt
 function populationPage(): void
 {
     $stats = query(
-        "SELECT COUNT(*) AS residents, COUNT(DISTINCT family_no) AS families,
-                SUM(gender = 'L') AS male, SUM(gender = 'P') AS female,
-                COUNT(DISTINCT rw) AS rw_total, COUNT(DISTINCT rw, rt) AS rt_total
-         FROM residents WHERE archived_at IS NULL"
+        'SELECT data_year, male + female AS residents, male, female, density_per_km2, rt_total, rw_total,
+                publication_title, publication_url
+         FROM official_population ORDER BY data_year DESC LIMIT 1'
     )->fetch();
-    // Suppress small-area counts when using records of actual residents.
-    $areas = query(
-        'SELECT rt, rw, COUNT(*) AS total FROM residents WHERE archived_at IS NULL
-         GROUP BY rw, rt HAVING COUNT(*) >= ? ORDER BY rw, rt',
-        [config()['demo'] ? 1 : 5]
-    )->fetchAll();
-    render('population', compact('stats', 'areas') + ['title' => 'Kependudukan']);
+    render('population', compact('stats') + ['title' => 'Kependudukan']);
 }
 
 function residentsPage(): void

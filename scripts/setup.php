@@ -16,9 +16,11 @@ if ($demo && !config()['demo']) {
 }
 
 try {
-    foreach (explode(';', file_get_contents(__DIR__ . '/../database/schema.sql')) as $sql) {
-        if (trim($sql) !== '') {
-            db()->exec($sql);
+    foreach (['schema.sql', 'population-bps.sql'] as $databaseFile) {
+        foreach (explode(';', file_get_contents(__DIR__ . '/../database/' . $databaseFile)) as $sql) {
+            if (trim($sql) !== '') {
+                db()->exec($sql);
+            }
         }
     }
     db()->beginTransaction();

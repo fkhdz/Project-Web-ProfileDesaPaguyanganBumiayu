@@ -182,7 +182,7 @@ textarea { resize: vertical; }
 .guide dl { display: grid; gap: 1rem; margin-block: .85rem 1.2rem; }
 .guide dt { font-weight: 700; }
 .guide dd { max-width: 48ch; margin-top: .15rem; color: var(--muted); }
-.population-guide { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); padding-bottom: clamp(1rem, 2.5vw, 1.75rem); border-bottom: 1px solid rgb(23 60 50 / .15); }
+.population-guide { margin-top: clamp(1.75rem, 4vw, 3rem); padding-top: clamp(1.25rem, 3vw, 2rem); border-top: 1px solid rgb(23 60 50 / .15); }
 .population-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0; }
 .stats-gradient > div { container-type: inline-size; flex-direction: column; gap: 0; padding: 0; background: none; border: 0; box-shadow: none; }
 .stats-gradient dt { padding: .35rem clamp(.25rem, 5cqi, .85rem) 0; margin-bottom: .5rem; color: var(--forest); font-size: 1rem; font-size: min(10.5cqi, 1.8rem); font-weight: 800; line-height: 1.15; white-space: nowrap; }
@@ -193,6 +193,11 @@ textarea { resize: vertical; }
 .panel .table-scroll { margin-top: .85rem; }
 .population-breakdown { margin-top: .85rem; }
 .population-area { min-width: 0; }
+.population-area h3 { margin-bottom: .6rem; }
+.population-area p, .population-source { max-width: 64ch; margin-top: .65rem; color: var(--muted); font-size: .9rem; }
+.population-source { margin-top: 1.4rem; }
+.population-stats.stats-gradient dt { white-space: normal; }
+.population-stats dd small { font-size: .78rem; font-weight: 600; white-space: nowrap; }
 .population-area .table-scroll { margin-top: 0; border: 0; background: transparent; }
 .population-area table { border-collapse: separate; border-spacing: 0 .35rem; }
 .population-area thead { background: transparent; }
@@ -291,9 +296,7 @@ form.auth-card { max-width: 27.5rem; margin-inline: auto; box-shadow: var(--shad
     .profile-facts div { grid-template-columns: minmax(7.3rem, .7fr) minmax(0, 1.4fr); }
     .destination-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
     .split-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
-    .population-breakdown { align-items: stretch; }
-    .population-area .table-scroll { height: 100%; }
-    .population-area table { height: 100%; }
+    .population-breakdown { align-items: start; }
     .population-guide dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
     .detail-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr); gap: clamp(2rem, 6vw, 6rem); }
 }

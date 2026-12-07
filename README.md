@@ -29,10 +29,12 @@ Desa Paguyangan secara administratif berada di Kecamatan Paguyangan, Kabupaten B
 
 Aplikasi membutuhkan PHP 8.1+ dengan PDO MySQL, mbstring, dan fileinfo serta MySQL atau MariaDB. Jika sesi atau unggahan di XAMPP gagal karena izin folder sementara, pakai direktori sementara yang bisa ditulis oleh akun yang menjalankan PHP. Untuk lingkungan tanpa file konfigurasi lokal, gunakan variabel `DESA_DB_DSN`, `DESA_DB_USER`, `DESA_DB_PASSWORD`, dan `DESA_DEMO`.
 
+Jika memperbarui instalasi yang sudah ada, jalankan kembali `php scripts/setup.php` untuk mengimpor angka BPS. Setup dapat diulang dengan aman.
+
 ## Alur aplikasi
 
 - **Profil dan wisata.** Profil dan katalog diambil dari tabel `village_profile` dan `destinations`. Katalog dapat difilter berdasarkan kategori dan nama. Detail destinasi menyediakan lokasi umum, tips, rujukan, peta, dan salin tautan. Foto pada portal adalah ilustrasi yang dibuat dengan ImageGen. Jadwal kunjungan perlu dikonfirmasi melalui pengelola.
-- **Kependudukan.** Publik melihat agregat warga dan keluarga aktif. Petugas dapat menambah, membaca, mengubah, mengarsipkan, dan memulihkan data. NIK unik, termasuk di arsip. Satu nomor KK dapat dipakai oleh beberapa anggota keluarga. Di luar mode demo, tabel publik hanya menampilkan rincian RT/RW dengan sedikitnya lima warga terdata per baris.
+- **Kependudukan.** Halaman publik menampilkan data agregat Desa Paguyangan dari [BPS Kabupaten Brebes](https://brebeskab.bps.go.id/id/publication/2026/09/28/2c56a4bf439bbd088d3c449e/kecamatan-paguyangan-dalam-angka-2026.html), tahun data 2025. Petugas mengelola catatan penduduk melalui area yang dilindungi login. NIK unik, termasuk di arsip. Satu nomor KK dapat dipakai oleh beberapa anggota keluarga.
 - **Laporan infrastruktur.** Warga memperoleh nomor laporan setelah pengiriman. Mereka dapat memfilter status dan kategori pada papan publik. Petugas melihat lokasi spesifik, data kontak, dan lampiran, lalu memperbarui status dari Menunggu Verifikasi ke Sedang Diproses dan Selesai. Petugas dapat menulis judul dan catatan publik tanpa mencantumkan identitas. Foto JPEG, PNG, atau WebP berukuran maksimal 2 MB disimpan di database dan hanya disajikan kepada petugas.
 - **Penyimpanan.** Perubahan bertahan di MySQL. Seed simulasi mencakup 10 penduduk fiktif, empat KK, tiga laporan fiktif, dan satu akun demo. Menjalankan skrip setup kembali tidak mengganti data yang sudah diubah. Untuk memulai simulasi baru, buat database demo baru dan jalankan setup dengan konfigurasi yang menunjuk ke database itu.
 
